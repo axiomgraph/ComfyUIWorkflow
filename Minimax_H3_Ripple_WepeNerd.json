@@ -1,0 +1,1174 @@
+{
+  "id": "f9b923dd-6a17-4239-af3a-976fa5732c85",
+  "revision": 0,
+  "last_node_id": 205,
+  "last_link_id": 451,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -1397.756397146099,
+        4902.194769916907
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -1392.3434957586219,
+        5310.3740740836665
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            444
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -1393.1151679953016,
+        5042.599745593738
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "pika_h3_flex_turbo_4step_fl2va.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "pika_h3_flex_turbo_4step_fl2va.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -1393.1599289075127,
+        5174.58964494828
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            50,
+            370
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_H3_Ripple-v1.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_H3_Ripple-v1.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        -1392.3434957586223,
+        5474.742792113397
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            53,
+            446
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 6,
+      "type": "VAELoader",
+      "pos": [
+        -1390.8001512852654,
+        5585.865301564842
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 29,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        967.3441885038135,
+        4938.531567403062
+      ],
+      "size": [
+        212.3638671875,
+        106
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 45
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 46
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 47
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 48
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 443
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            52,
+            54
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "type": "RandomNoise",
+      "pos": [
+        599.3803670946997,
+        4940.932534976817
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "widgets_values": [
+        461875826854504,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 461875826854504,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 35,
+      "type": "BasicGuider",
+      "pos": [
+        599.3803670946997,
+        5068.288289388728
+      ],
+      "size": [
+        159.568359375,
+        46
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 370
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 442
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "type": "KSamplerSelect",
+      "pos": [
+        594.6182993597732,
+        5167.644043800639
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "widgets_values": [
+        "lcm"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "lcm"
+      }
+    },
+    {
+      "id": 37,
+      "type": "BasicScheduler",
+      "pos": [
+        922.3601304581189,
+        5100.414961201776
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "widgets_values": [
+        "normal",
+        6,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "normal",
+        "steps": 6,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 38,
+      "type": "VAEDecode",
+      "pos": [
+        1260.2697213008296,
+        4938.531567403062
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 52
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            56,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1260.101961556465,
+        5034.146315292134
+      ],
+      "size": [
+        164.2388671875,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 54
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            396
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "type": "CreateVideo",
+      "pos": [
+        1460.0903074780326,
+        4938.531567403062
+      ],
+      "size": [
+        225,
+        185.99999771557677
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "showAdvanced": false,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 56
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 451
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            65
+          ]
+        }
+      ],
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 43,
+      "type": "ImageCompareKJ",
+      "pos": [
+        2039.7762873204547,
+        4914.531567403062
+      ],
+      "size": [
+        827.3356154278467,
+        590.458671032314
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompareKJ",
+        "imageCompare": {
+          "mode": "slider",
+          "dividers": [
+            {
+              "x": 1,
+              "y": 0.5798923532620329
+            }
+          ],
+          "angle": 0,
+          "box": null,
+          "toggleIdx": 0,
+          "cmpIdx": 1,
+          "boostExp": 0,
+          "showHandle": true
+        }
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "type": "IMAGE,VIDEO",
+          "link": 60
+        },
+        {
+          "name": "images.image1",
+          "type": "IMAGE,VIDEO",
+          "link": 448
+        },
+        {
+          "name": "images.image2",
+          "shape": 7,
+          "type": "IMAGE,VIDEO",
+          "link": null
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        24,
+        ""
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "compare_preview": ""
+      }
+    },
+    {
+      "id": 45,
+      "type": "SaveVideo",
+      "pos": [
+        1264.6037970736397,
+        5171.646104593683
+      ],
+      "size": [
+        685.4558203406039,
+        586.7328416115176
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 65
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "video/ComfyUI",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/ComfyUI",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 192,
+      "type": "ComfySwitchNode",
+      "pos": [
+        904.8871271674285,
+        5310.3740740836665
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 396
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 449
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            451
+          ]
+        }
+      ],
+      "title": "Use Loaded Audio",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 204,
+      "type": "WN_RippleClip",
+      "pos": [
+        -1066.0993942203952,
+        4898.531567403062
+      ],
+      "size": [
+        874.5525502587167,
+        2222.871200459941
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "WN_RippleClip",
+        "wn_ripple": {
+          "window_start": 0,
+          "markers": "[{\"id\":1,\"frame\":0,\"edited\":\"ripple_edits/ComfyUI_00216.png\",\"edited_at\":0,\"edited_crop\":[0,0,1,1],\"edited_source\":{\"video\":\"twocut.mp4\",\"version\":\"1902492-18ef35d2f5564680\"}},{\"id\":2,\"frame\":96,\"edited\":\"ripple_edits/ComfyUI_00215.png\",\"edited_at\":96,\"edited_crop\":[0,0,1,1],\"edited_source\":{\"video\":\"twocut.mp4\",\"version\":\"1902492-18ef35d2f5564680\"}}]",
+          "duration": 5.875,
+          "megapixels": 0.25,
+          "crop": "",
+          "allow_upscale": false,
+          "resize_method": "lanczos",
+          "output_width": 0,
+          "output_height": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "frames_to_edit",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "ripple",
+          "type": "WN_RIPPLE",
+          "links": [
+            445
+          ]
+        },
+        {
+          "name": "source_window",
+          "type": "IMAGE",
+          "links": [
+            448
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            449
+          ]
+        },
+        {
+          "name": "anchor_1",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "anchor_2",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "twocut.mp4",
+        5.875,
+        0.25,
+        0,
+        "[{\"id\":1,\"frame\":0,\"edited\":\"ripple_edits/ComfyUI_00216.png\",\"edited_at\":0,\"edited_crop\":[0,0,1,1],\"edited_source\":{\"video\":\"twocut.mp4\",\"version\":\"1902492-18ef35d2f5564680\"}},{\"id\":2,\"frame\":96,\"edited\":\"ripple_edits/ComfyUI_00215.png\",\"edited_at\":96,\"edited_crop\":[0,0,1,1],\"edited_source\":{\"video\":\"twocut.mp4\",\"version\":\"1902492-18ef35d2f5564680\"}}]",
+        "",
+        false,
+        "lanczos",
+        0,
+        0,
+        "image",
+        ""
+      ],
+      "widgets_values_named": {
+        "video": "twocut.mp4",
+        "duration": 5.875,
+        "megapixels": 0.25,
+        "window_start": 0,
+        "markers": "[{\"id\":1,\"frame\":0,\"edited\":\"ripple_edits/ComfyUI_00216.png\",\"edited_at\":0,\"edited_crop\":[0,0,1,1],\"edited_source\":{\"video\":\"twocut.mp4\",\"version\":\"1902492-18ef35d2f5564680\"}},{\"id\":2,\"frame\":96,\"edited\":\"ripple_edits/ComfyUI_00215.png\",\"edited_at\":96,\"edited_crop\":[0,0,1,1],\"edited_source\":{\"video\":\"twocut.mp4\",\"version\":\"1902492-18ef35d2f5564680\"}}]",
+        "crop": "",
+        "allow_upscale": false,
+        "resize_method": "lanczos",
+        "output_width": 0,
+        "output_height": 0,
+        "upload": "image",
+        "ripple_markers": ""
+      }
+    },
+    {
+      "id": 205,
+      "type": "WN_RippleApply",
+      "pos": [
+        -175.34933847358863,
+        4910.116837865417
+      ],
+      "size": [
+        723.2124110435644,
+        806.8151750804079
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "WN_RippleApply"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 444
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 446
+        },
+        {
+          "name": "ripple",
+          "type": "WN_RIPPLE",
+          "link": 445
+        },
+        {
+          "name": "edited_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "edited_anchor_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "edited_anchor_2",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            442
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            443
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Edit propagation: each edited frame shows exactly how that moment of the video should look after the edit. Apply the same changes to every frame of the clip, before, between and after the edited frames, so the edit stays consistent through the whole video. Keep the guide video's motion, timing, camera movement, composition and all unedited content unchanged."
+      ],
+      "widgets_values_named": {
+        "prompt": "Edit propagation: each edited frame shows exactly how that moment of the video should look after the edit. Apply the same changes to every frame of the clip, before, between and after the edited frames, so the edit stays consistent through the whole video. Keep the guide video's motion, timing, camera movement, composition and all unedited content unchanged."
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      45,
+      34,
+      0,
+      29,
+      0,
+      "NOISE"
+    ],
+    [
+      46,
+      35,
+      0,
+      29,
+      1,
+      "GUIDER"
+    ],
+    [
+      47,
+      36,
+      0,
+      29,
+      2,
+      "SAMPLER"
+    ],
+    [
+      48,
+      37,
+      0,
+      29,
+      3,
+      "SIGMAS"
+    ],
+    [
+      50,
+      4,
+      0,
+      37,
+      0,
+      "MODEL"
+    ],
+    [
+      52,
+      29,
+      0,
+      38,
+      0,
+      "LATENT"
+    ],
+    [
+      53,
+      5,
+      0,
+      38,
+      1,
+      "VAE"
+    ],
+    [
+      54,
+      29,
+      0,
+      41,
+      0,
+      "LATENT"
+    ],
+    [
+      56,
+      38,
+      0,
+      42,
+      0,
+      "IMAGE"
+    ],
+    [
+      66,
+      6,
+      0,
+      41,
+      1,
+      "VAE"
+    ],
+    [
+      370,
+      4,
+      0,
+      35,
+      0,
+      "MODEL"
+    ],
+    [
+      396,
+      41,
+      0,
+      192,
+      0,
+      "AUDIO"
+    ],
+    [
+      60,
+      38,
+      0,
+      43,
+      1,
+      "IMAGE"
+    ],
+    [
+      65,
+      42,
+      0,
+      45,
+      0,
+      "VIDEO"
+    ],
+    [
+      442,
+      205,
+      0,
+      35,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      443,
+      205,
+      1,
+      29,
+      4,
+      "LATENT"
+    ],
+    [
+      448,
+      204,
+      2,
+      43,
+      2,
+      "IMAGE"
+    ],
+    [
+      444,
+      2,
+      0,
+      205,
+      0,
+      "CLIP"
+    ],
+    [
+      446,
+      5,
+      0,
+      205,
+      1,
+      "VAE"
+    ],
+    [
+      445,
+      204,
+      1,
+      205,
+      2,
+      "WN_RIPPLE"
+    ],
+    [
+      449,
+      204,
+      3,
+      192,
+      1,
+      "AUDIO"
+    ],
+    [
+      451,
+      192,
+      0,
+      42,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "Load Models",
+      "bounding": [
+        -1407.756397146099,
+        4832.194769916907,
+        296.95624586083363,
+        825.6705316479356
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Sampler",
+      "bounding": [
+        584.6182993597732,
+        4868.531567403062,
+        617.7418310983458,
+        371.11247639757767
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Save Video",
+      "bounding": [
+        1250.1019615564646,
+        4868.531567403062,
+        699.957655857779,
+        889.8473788021392
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6437052614193959,
+      "offset": [
+        2191.3627362931506,
+        -4482.982841644594
+      ]
+    },
+    "frontendVersion": "1.61.13",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
